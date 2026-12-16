@@ -21,6 +21,13 @@ runs:
   steps:
     - shell: bash
       id: matrix
+      env:
+        TERRAFORM_VERSIONS_JSON: ${{ inputs.terraform_versions_json }}
+        TOFU_VERSIONS_JSON: ${{ inputs.tofu_versions_json }}
+        CLICKHOUSE_VERSIONS_JSON: ${{ inputs.clickhouse_versions_json }}
       run: |
         chmod +x .github/actions/prepare-matrix/action.sh
-        .github/actions/prepare-matrix/action.sh --terraform-versions='${{inputs.terraform_versions_json}}' --tofu-versions='${{inputs.tofu_versions_json}}' --clickhouse-versions='${{inputs.clickhouse_versions_json}}'
+        .github/actions/prepare-matrix/action.sh \
+          --terraform-versions="$TERRAFORM_VERSIONS_JSON" \
+          --tofu-versions="$TOFU_VERSIONS_JSON" \
+          --clickhouse-versions="$CLICKHOUSE_VERSIONS_JSON"
